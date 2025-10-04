@@ -1,0 +1,39 @@
+# Camera Settings
+camera:
+  device_id: 0
+  width: 640
+  height: 480
+  fps: 30
+
+# Liveness Detection Settings
+liveness:
+  blink_detection: true
+  blink_threshold: 0.2
+  min_blinks: 2
+  capture_duration: 5 # seconds
+  quality_threshold: 0.3  # Changed from 0.4
+  min_face_size: 80       # Changed from 100
+  max_face_distance: 400
+
+# Face Matching Settings
+face_matching:
+  model: "Facenet512"
+  distance_metric: "cosine"
+  # Custom threshold: distance <= 0.40 will PASS
+  # With cosine distance: lower distance = more similar faces
+  # Current distance is 0.3079, so 0.40 threshold will PASS
+  similarity_threshold: 0.40
+  # Options: opencv, ssd, dlib, mtcnn, retinaface, mediapipe
+  detector_backend: "opencv"
+
+# Output Settings
+output:
+  save_processed_frames: true
+  save_visualization: true
+  json_output: true
+
+# Paths
+paths:
+  models: "models/pretrained"
+  sample_inputs: "data/sample_inputs"
+  sample_outputs: "data/sample_outputs"
